@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>دليل PHP الأساسي | مرجع سهل ومتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fab fa-php"></i> دليل PHP</h2>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث في الدليل...">
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#intro" class="active"><i class="fab fa-php"></i> ما هي PHP؟</a></li>
+            <li><a href="#variables"><i class="fas fa-code"></i> المتغيرات والثوابت</a></li>
+            <li><a href="#datatypes"><i class="fas fa-database"></i> أنواع البيانات</a></li>
+            <li><a href="#condition"><i class="fas fa-code-branch"></i> الجمل الشرطية</a></li>
+            <li><a href="#loops"><i class="fas fa-repeat"></i> الحلقات</a></li>
+            <li><a href="#arrays"><i class="fas fa-list"></i> المصفوفات</a></li>
+            <li><a href="#functions"><i class="fas fa-cog"></i> الدوال</a></li>
+            <li><a href="#forms"><i class="fas fa-wpforms"></i> التعامل مع النماذج</a></li>
+            <li><a href="#session"><i class="fas fa-id-card"></i> الجلسات والكوكيز</a></li>
+            <li><a href="#database"><i class="fas fa-database"></i> قواعد البيانات (PDO)</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <div class="top-bar">
+            <div class="breadcrumb"><i class="fas fa-home"></i> <span>الرئيسية</span> <i
+                    class="fas fa-chevron-left"></i> <span>دليل PHP</span></div>
+            <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i> <span
+                    id="themeText">الوضع الليلي</span></button>
+        </div>
+
+        <header class="main-header animate-in">
+            <h1>🐘 دليل PHP الأساسي</h1>
+            <p>تعلم أساسيات لغة PHP بطريقة سهلة ومبسطة – مرجع سريع للمبتدئين مع أمثلة عملية.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fab fa-php"></i></div>
+                <div class="stat-info">
+                    <h3>PHP 8+</h3>
+                    <p>أحدث الإصدارات</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-code"></i></div>
+                <div class="stat-info">
+                    <h3>10+</h3>
+                    <p>أساسيات مهمة</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-database"></i></div>
+                <div class="stat-info">
+                    <h3>PDO</h3>
+                    <p>التعامل الآمن مع قواعد البيانات</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-grid">
+            <section id="intro" class="full-width animate-in">
+                <h2><i class="fab fa-php"></i> ما هي PHP؟</h2>
+                <p>PHP هي لغة برمجة نصية تعمل على الخادم (server-side) وتستخدم لتطوير تطبيقات الويب الديناميكية. تتميز
+                    بسهولة التعلم وتكاملها مع HTML وقواعد البيانات.</p>
+                <div class="code-block">
+                    <div class="code-header"><span class="code-lang">PHP</span><button class="copy-btn"
+                            onclick="copyCode(this)"><i class="fas fa-copy"></i> نسخ</button></div>
+                    <pre><code>&lt;?php
+// أول كود PHP
+echo "مرحباً بك في دليل PHP";
+?&gt;</code></pre>
+                </div>
+                <div class="tip-box"><i class="fas fa-lightbulb"></i>
+                    <div>يتم حفظ ملفات PHP بالامتداد <code>.php</code> وتحتاج إلى خادم محلي (XAMPP / WAMP) لتشغيلها.
+                    </div>
+                </div>
+            </section>
+
+            <section id="variables" class="animate-in">
+                <h2><i class="fas fa-code"></i> المتغيرات والثوابت</h2>
+                <p>المتغيرات تبدأ بعلامة <code>$</code> ويمكن تخزين أي نوع من البيانات. الثوابت تحدد باستخدام
+                    <code>define()</code> أو <code>const</code>.
+                </p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+$name = "أحمد";      // متغير نصي
+$age = 25;           // رقمي
+define("SITE_NAME", "دليل PHP");
+echo SITE_NAME;
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="datatypes" class="animate-in">
+                <h2><i class="fas fa-database"></i> أنواع البيانات</h2>
+                <p>PHP تدعم: <span class="tag">string</span> <span class="tag">integer</span> <span
+                        class="tag">float</span> <span class="tag">boolean</span> <span class="tag">array</span> <span
+                        class="tag">object</span> <span class="tag">NULL</span>.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+$text = "نص";
+$num = 100;
+$isValid = true;
+var_dump($isValid); // bool(true)
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="condition" class="animate-in">
+                <h2><i class="fas fa-code-branch"></i> الجمل الشرطية</h2>
+                <p>if, else, elseif, switch.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+$score = 85;
+if ($score >= 50) {
+    echo "ناجح";
+} else {
+    echo "راسب";
+}
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="loops" class="animate-in">
+                <h2><i class="fas fa-repeat"></i> الحلقات</h2>
+                <p>for, while, foreach (للمصفوفات).</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+for($i=1; $i<=5; $i++) {
+    echo "العدد: $i <br>";
+}
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="arrays" class="animate-in">
+                <h2><i class="fas fa-list"></i> المصفوفات</h2>
+                <p>مصفوفات مرقمة، ترابطية (associative)، ومتعددة الأبعاد.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+$colors = ["أحمر", "أخضر", "أزرق"];
+$person = ["name" => "سارة", "age" => 22];
+echo $person["name"];
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="functions" class="animate-in">
+                <h2><i class="fas fa-cog"></i> الدوال</h2>
+                <p>تعريف واستدعاء الدوال، تمرير المعاملات، القيم الافتراضية والإرجاع.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+function welcome($name = "زائر") {
+    return "مرحباً $name";
+}
+echo welcome("خالد");
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="forms" class="animate-in">
+                <h2><i class="fas fa-wpforms"></i> التعامل مع النماذج</h2>
+                <p>استخدام <code>$_GET</code> و <code>$_POST</code> لجلب البيانات المرسلة من النماذج.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;form method="POST"&gt;
+   &lt;input name="username"&gt;
+   &lt;button&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;
+&lt;?php
+if($_SERVER["REQUEST_METHOD"] == "POST") {
+    $user = htmlspecialchars($_POST["username"]);
+    echo "أهلاً $user";
+}
+?&gt;</code></pre>
+                </div>
+                <div class="warning-box"><i class="fas fa-shield-alt"></i>
+                    <div>دائماً استخدم <code>htmlspecialchars()</code> و <code>filter_input</code> لمنع هجمات XSS.</div>
+                </div>
+            </section>
+
+            <section id="session" class="animate-in">
+                <h2><i class="fas fa-id-card"></i> الجلسات والكوكيز</h2>
+                <p>الجلسات تحتفظ بالبيانات عبر صفحات الموقع، والكوكيز تخزن في المتصفح.</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+session_start();
+$_SESSION["user"] = "أحمد";
+echo $_SESSION["user"];
+
+// كوكيز لمدة ساعة
+setcookie("theme", "dark", time()+3600);
+?&gt;</code></pre>
+                </div>
+            </section>
+
+            <section id="database" class="full-width animate-in">
+                <h2><i class="fas fa-database"></i> قواعد البيانات (PDO)</h2>
+                <p>طريقة آمنة للتعامل مع MySQL باستخدام PDO والاستعلامات الجاهزة (prepared statements).</p>
+                <div class="code-block">
+                    <div class="code-header"><button class="copy-btn" onclick="copyCode(this)">نسخ</button></div>
+                    <pre><code>&lt;?php
+$pdo = new PDO("mysql:host=localhost;dbname=test", "root", "");
+$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+$stmt->execute([1]);
+$user = $stmt->fetch();
+?&gt;</code></pre>
+                </div>
+                <div class="tip-box"><i class="fas fa-check-circle"></i>
+                    <div>استخدم PDO أو MySQLi مع prepared statements لتجنب هجمات SQL Injection.</div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>📘 دليل PHP الأساسي – بسيط، سريع، متجاوب | 2026</p>
+            <p style="font-size:0.8rem">تعلم PHP خطوة بخطوة مع أمثلة عملية</p>
+        </footer>
+    </main>
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+    <script src="control.js"></script>
+</body>
+
+</html>
